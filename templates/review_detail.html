@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Review by {{ review.user.username }}</h2>
+    <p><strong>Movie:</strong> {{ review.movie.title }}</p>
+    <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+    <p><strong>Comment:</strong> {{ review.comment }}</p>
+    <p><strong>Date:</strong> {{ review.created_at|date:"M d, Y" }}</p>
+
+    {% if user == review.user %}
+        <a href="{% url 'edit_review' review.id %}" class="btn btn-warning">Edit Review</a>
+        <a href="{% url 'delete_review' review.id %}" class="btn btn-danger">Delete Review</a>
+    {% endif %}
+
+    <a href="{% url 'movie_detail' review.movie.id %}" class="btn btn-secondary">Back to Movie</a>
+</div>
+{% endblock %}

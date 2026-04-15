@@ -1,0 +1,17 @@
+<h1>QR Code Generator</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="number" name="width" placeholder="Width">
+    <input type="number" name="height" placeholder="Height">
+    <input type="text" name="value" placeholder="Text">
+    <button type="submit">Generate</button>
+</form>
+
+{% if error_message %}
+<p style="color:red">{{ error_message }}</p>
+{% endif %}
+
+{% if qr_url %}
+<img src="{{ qr_url }}">
+{% endif %}

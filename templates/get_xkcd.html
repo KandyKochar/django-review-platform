@@ -1,0 +1,17 @@
+<h1>XKCD Comic</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="comic_id" placeholder="Enter Comic ID">
+    <button type="submit">Get Comic</button>
+</form>
+
+{% if error_message %}
+<p style="color:red">{{ error_message }}</p>
+{% endif %}
+
+{% if comic %}
+<h2>{{ comic.title }}</h2>
+<img src="{{ comic.img }}" width="400">
+<p>{{ comic.alt }}</p>
+{% endif %}

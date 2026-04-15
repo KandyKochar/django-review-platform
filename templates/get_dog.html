@@ -1,0 +1,16 @@
+<h1>Dog Images</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="breed" placeholder="Breed">
+    <input type="text" name="sub_breed" placeholder="Sub-breed">
+    <button type="submit">Search</button>
+</form>
+
+{% if error_message %}
+<p style="color:red">{{ error_message }}</p>
+{% endif %}
+
+{% for img in image_urls %}
+<img src="{{ img }}" width="300">
+{% endfor %}

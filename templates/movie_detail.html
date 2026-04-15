@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h1>{{ movie.title }}</h1>
+    <p>{{ movie.description }}</p>
+
+    <hr>
+    <h3>Reviews</h3>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'add_review' movie.id %}" class="btn btn-primary mb-3">Add Review</a>
+    {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to add a review.</p>
+    {% endif %}
+
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Rating: {{ review.rating }}/5</h5>
+            <p class="card-text">{{ review.comment }}</p>
+            <p class="text-muted">By {{ review.user.username }} on {{ review.created_at|date:"M d, Y" }}</p>
+            <a href="{% url 'review_detail' review.id %}" class="btn btn-sm btn-secondary">View Review</a>
+        </div>
+    </div>
+    {% empty %}
+        <p>No reviews yet. Be the first!</p>
+    {% endfor %}
+</div>
+{% endblock %}
